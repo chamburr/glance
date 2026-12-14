@@ -28,7 +28,7 @@ Alternatively, you can install Glance directly. The installation is slightly com
 
 ## Supported file types
 
-- **Source code** (with [Chroma](https://github.com/alecthomas/chroma) syntax highlighting): `.cpp`, `.js`, `.json`, `.py`, `.swift`, `.yml` and many more
+- **Source code** (with [Chroma](https://github.com/alecthomas/chroma) syntax highlighting): `.cpp`, `.js`, `.json`, `.py`, `.swift`, `.ts`, `.yml` and many more
 
   <p><img src="./AppStore/Assets/Screenshots/ScreenshotSourceCode.png" alt="" width="600"></p>
 
@@ -69,7 +69,7 @@ Glance blocks remote assets. Furthermore, the app only has access to the file th
 
 Feel free to [open an issue](https://github.com/chamburr/glance/issues/new) or [contribute](#contributing)! When opening an issue, please describe what kind of preview you'd expect for your file.
 
-Please note that macOS doesn't allow the handling of some file types (e.g. `.plist`, `.ts` and `.xml`).
+Please note that macOS doesn't allow the handling of some file types (e.g. `.plist` and `.xml`).
 
 **You claim to support [file type], but previews aren't showing up.**
 

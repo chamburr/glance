@@ -28,6 +28,7 @@ extension FileError: LocalizedError {
 /// Utility class for reading the content and metadata of the corresponding file.
 class File {
 	let archiveExtensions = ["7z", "tar", "tar.gz", "tgz", "zip"]
+	let transportStreamExtensions = ["m2ts", "mts", "ts"]
 	let fileManager = FileManager.default
 
 	var attributes: [FileAttributeKey: Any]
@@ -37,6 +38,11 @@ class File {
 
 	var isArchive: Bool { archiveExtensions.contains(url.pathExtension) }
 	var size: Int { attributes[.size] as? Int ?? 0 }
+
+	/// Whether the file is an MPEG transport stream video rather than TypeScript source code, which
+	/// uses the same file extensions
+	lazy var isTransportStream = transportStreamExtensions
+		.contains(url.pathExtension.lowercased()) && hasTransportStreamPackets()
 
 	/// Looks for a file at the provided URL and saves its metadata as object properties.
 	init(url: URL) throws {
@@ -55,6 +61,25 @@ class File {
 			attributes = try fileManager.attributesOfItem(atPath: path)
 		} catch let error as NSError {
 			throw FileError.fileAttributeError(path: path, message: error.localizedDescription)
+		}
+	}
+
+	/// Checks whether the file starts with MPEG transport stream packets. Each packet begins with
+	/// the sync byte `0x47` and is 188 bytes long, or 192 bytes with a 4-byte timestamp prefix
+	/// (M2TS).
+	private func hasTransportStreamPackets() -> Bool {
+		let packetCount = 3
+		guard let handle = try? FileHandle(forReadingFrom: url),
+		      let header = try? handle.read(upToCount: packetCount * 192)
+		else {
+			return false
+		}
+		let bytes = [UInt8](header)
+		return [(offset: 0, size: 188), (offset: 4, size: 192)].contains { layout in
+			(0 ..< packetCount).allSatisfy { packet in
+				let index = layout.offset + packet * layout.size
+				return index < bytes.count && bytes[index] == 0x47
+			}
 		}
 	}
 

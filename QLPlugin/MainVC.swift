@@ -61,7 +61,8 @@ class MainVC: NSViewController, QLPreviewingController {
 			}
 
 			// Skip preview if the file is too large
-			if !file.isDirectory, !file.isArchive, file.size > self.maxFileSize {
+			let hasSizeLimit = !file.isDirectory && !file.isArchive && !file.isTransportStream
+			if hasSizeLimit, file.size > self.maxFileSize {
 				// Log error and fall back to default preview (by calling the completion handler
 				// with the error)
 				let error = PreviewError.fileSizeError(path: file.path)
@@ -105,7 +106,7 @@ class MainVC: NSViewController, QLPreviewingController {
 	/// Generates a preview of the selected file and adds the corresponding child view controller.
 	private func previewFile(file: File) throws {
 		// Initialize `PreviewVC` for the file type
-		if let previewInitializerType = PreviewVCFactory.getPreviewInitializer(fileURL: file.url) {
+		if let previewInitializerType = PreviewVCFactory.getPreviewInitializer(file: file) {
 			// Generate file preview
 			let previewInitializer = previewInitializerType.init()
 			let previewVC = try previewInitializer.createPreviewVC(file: file)

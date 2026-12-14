@@ -32,7 +32,6 @@
 					File types that Glance cannot provide previews for:
 					- Files that are already supported by macOS (e.g. .csv)
 					- com.apple.property-list (.plist)
-					- public.mpeg-2-transport-stream (.ts)
 					- public.xml (.xml)
 				-->
 
@@ -66,6 +65,10 @@
 				<string>net.daringfireball.markdown</string> <!-- .markdown, .md, .mdown, .mkd, .mkdn -->
 				<string>net.ia.markdown</string> <!-- .md (used by iA Writer) -->
 				<string>com.nutstore.down</string> <!-- .md (used by Nutstore) -->
+
+				<!-- TypeScript or MPEG transport stream video (detected by file content) -->
+				<string>public.avchd-mpeg-2-transport-stream</string> <!-- .mts, .m2ts -->
+				<string>public.mpeg-2-transport-stream</string> <!-- .ts -->
 
 				<!-- TSV -->
 				<string>dyn.ah62d4rv4ge81k2pc</string> <!-- .tab -->
